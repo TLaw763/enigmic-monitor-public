@@ -1,0 +1,31 @@
+{
+  "name": "enigmic-monitor",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @enigmic/web dev",
+    "build": "pnpm --filter @enigmic/web build",
+    "lint": "pnpm --filter @enigmic/web lint",
+    "db:generate": "pnpm --filter @enigmic/web db:generate",
+    "db:migrate": "pnpm --filter @enigmic/web db:migrate",
+    "db:push": "pnpm --filter @enigmic/web db:push",
+    "worker": "pnpm --filter @enigmic/web worker",
+    "audit:cli": "python3 packages/audit-engine/cli.py",
+    "test": "pnpm --filter @enigmic/web test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "pnpm": {
+    "overrides": {
+      "next>postcss": "^8.5.23",
+      "shell-quote": "^1.11.0",
+      "postcss-selector-parser": "^6.1.5",
+      "source-map-js": "^1.2.2",
+      "node-cron>uuid": "^11.1.1"
+    }
+  }
+}

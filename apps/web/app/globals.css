@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tokens, Tailwind mapping, dark variant (data-color-mode, D-049) and base
+   styles: the shared Enigmic theme (@enigmic-co/ui, styling guide D-064/D-066;
+   Enigmic Cards is the visual reference). No palette is defined here. */
+@import "@enigmic-co/ui/styles/theme.css";
+
+/* Domain aliases (styling guide, "Token architecture"): built on the shared
+   feedback roles, plus the values only the monitor needs. */
+:root {
+  /* Audit severity. The severity name is always shown next to the colour. */
+  --severity-blocker: var(--danger);
+  --severity-blocker-soft: var(--danger-soft);
+  --severity-high: #9a4a00;
+  --severity-high-soft: #fdf0e3;
+  --severity-medium: var(--warning);
+  --severity-medium-soft: var(--warning-soft);
+
+  /* Resource types in the load waterfall. Fixed order; each has a label. */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+}
+
+[data-color-mode="dark"] {
+  --severity-high: #f0a868;
+  --severity-high-soft: #3d2a17;
+
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #008300;
+  --series-7: #9085e9;
+}
+
+@theme inline {
+  --color-blocker: var(--severity-blocker);
+  --color-blocker-soft: var(--severity-blocker-soft);
+  --color-high: var(--severity-high);
+  --color-high-soft: var(--severity-high-soft);
+  --color-medium: var(--severity-medium);
+  --color-medium-soft: var(--severity-medium-soft);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  [data-color-mode="dark"] {
+    --ring: Highlight;
+    --border: CanvasText;
+    --input: CanvasText;
+  }
+}
